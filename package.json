@@ -1,0 +1,20 @@
+{
+  "name": "armory-exact-clone",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader native --host 127.0.0.1",
+    "build": "vite build --configLoader native",
+    "check:routes": "node scripts/verify-routes.mjs",
+    "check:assets": "node scripts/verify-assets.mjs",
+    "check:fidelity": "node scripts/verify-fidelity-contract.mjs",
+    "preview": "vite preview --configLoader native --host 127.0.0.1",
+    "verify": "npm run build && npm run check:assets && npm run check:fidelity && npm run check:routes"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.3.7"
+  }
+}

@@ -1,0 +1,29 @@
+node_modules/
+dist/
+.vite-cache/
+.DS_Store
+.sites-checkout/
+
+# Local credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+github-pat*.txt
+
+# Local browser runs, captures and historical copies
+/.playwright/
+/.playwright-cli/
+/.tmp-logo/
+/evidence/
+/generated_images/
+/library-read-*/
+/output/
+/reference-assets-*/
+/reference-capture-*/
+/snapshots/
+/tmp/
+/*.zip
