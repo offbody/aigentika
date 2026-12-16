@@ -236,9 +236,55 @@
 .integration-logos span{position:relative}
 .integration-logos img{width:52px;height:52px;object-fit:contain;filter:grayscale(1);opacity:.9}
 .integration-logos i{position:absolute;left:12px;top:10px;color:#666;font:8px var(--mono);font-style:normal}
-.contact-page{min-height:1235px}
-.contact-page .page-hero{padding:160px 0 40px}
-.contact-page .page-hero h1{font-size:67px;line-height:1.1;letter-spacing:-.045em;margin:25px 0;max-width:330px}
+.contact-page{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;background:#060606}
+.contact-page::after{content:"";position:absolute;inset:0;pointer-events:none;background:url('/assets/armory-grid.avif') 0 0/93.5px auto;opacity:.13}
+.contact-page .contact-left{min-width:0;padding:0;background:linear-gradient(to right,#ffffff0f 1px,transparent 1px) left top/50% 100%}
+.contact-page .page-hero{display:flex;flex-direction:column;align-items:flex-start;gap:20px;height:auto;min-height:0;padding:170px 40px 30px;border:0}
+.contact-page .page-hero .eyebrow{font:300 13px/1.3 var(--mono);letter-spacing:.02em}
+.contact-page .page-hero h1{font:340 67px/1.1 var(--sans);letter-spacing:-.03em;margin:0;max-width:320px}
+.contact-page .page-hero p{margin:0;max-width:550px;color:#fff;font:340 16px/1.7 var(--sans);letter-spacing:.02em}
+.contact-image{position:relative;overflow:hidden;border:1px solid #ffffff0f;background:#0d0d0f;z-index:1}
+.contact-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.contact-page .contact-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0;padding:40px 0 0;box-shadow:inset 0 1px #ffffff0f}
+.contact-page .contact-form label{--inset:40px;min-width:0;gap:10px;font:300 14px/1.5 var(--mono);color:#ffffffd9}
+.contact-form label:nth-child(even){--inset:0px}
+.contact-form label>span{padding-left:var(--inset)}
+.contact-control{position:relative;box-shadow:inset 0 -1px #ffffff0f;transition:box-shadow .2s}
+.contact-control:focus-within{box-shadow:inset 0 -1px #fff}
+.contact-page .contact-control :is(input,select,textarea){
+  display:block;width:100%;min-width:0;height:50px;border:0;margin:0;padding:12px 12px 12px var(--inset);
+  appearance:none;font:340 16px/1.2 var(--sans);color:white;letter-spacing:normal;background:transparent
+}
+.contact-control ::placeholder,.contact-page .contact-control select:invalid{color:#ffffff80;opacity:1}
+.contact-control option{color:#fff}
+.contact-page .contact-control textarea{height:160px;resize:vertical}
+.contact-select{padding-right:12px}
+.contact-select select{cursor:pointer}
+.contact-select::before{content:"";position:absolute;right:16px;top:19px;width:8px;height:8px;border:solid #ffffff80;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.contact-submit{display:flex;align-items:flex-end;box-shadow:inset 0 -1px #ffffff0f}
+.contact-submit button{position:relative;padding:0;border:0;width:170px;height:40px;background:#fff;color:#0d0d0d;font:340 14px/1.4 var(--sans);letter-spacing:.02em}
+.contact-submit button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.contact-submit .scene-subscribe{position:absolute;inset:0}
+.contact-submit button:has(.framer-l6KcC){background:transparent}
+.contact-submit button:has(.framer-l6KcC)>span{visibility:hidden}
+.contact-page .contact-form output{grid-column:1/-1;padding:0 40px 20px;color:white;font:340 15px/1.5 var(--sans)}
+@media(max-width:1199px){
+  .contact-page{grid-template-columns:minmax(0,1fr)}
+  .contact-page .contact-left{padding-bottom:40px}
+  .contact-page .page-hero{gap:14px;padding-bottom:40px}
+  .contact-page .page-hero h1{font-size:54px}
+  .contact-page .contact-form label{font-size:13px}
+  .contact-image{height:600px}
+}
+@media(max-width:809px){
+  .contact-page .page-hero h1{font-size:43px;max-width:100%}
+  .contact-page .contact-form{grid-template-columns:minmax(0,1fr);background-color:#060606}
+  .contact-page .contact-form label{--inset:40px}
+  .contact-select{padding-right:40px}
+  .contact-select::before{right:44px}
+  .contact-submit{padding:20px 0 0 40px;box-shadow:none}
+  .contact-image{height:700px}
+}
 .contact-map{position:relative;background:#252525;overflow:hidden;touch-action:none;cursor:grab;user-select:none;min-height:1235px}
 .contact-map:active{cursor:grabbing}
 .map-tiles{position:absolute;inset:-220px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);transform:translate(var(--map-x),var(--map-y)) scale(var(--map-scale));transform-origin:center;transition:scale .2s ease}

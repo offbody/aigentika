@@ -86,7 +86,7 @@ export function Scene({name,src,value,suffix,description,item,index}) {
     let active=false, instance, frame, dispose, generation=0, shown=false;
     const draw=variant=>instance.render({
       variant,
-      ...(name==='subscribe' && {variant:value?'L6CzQwmYC':'iQrv24tPK',ndIts7wx1:phone.matches?'Получать':'Подписаться'}),
+      ...(name==='subscribe' && {variant:value?'L6CzQwmYC':'iQrv24tPK',ndIts7wx1:description || (phone.matches?'Получать':'Подписаться')}),
       ...(name==='reviews' && {variant:phone.matches?'T5tw37N99':narrow.matches?'Tx6BkVCKF':'LNZFVI9xT'}),
       ...(name==='project' && {
         variant:phone.matches?'pG3smCuuc':narrow.matches?'ysfroVNZm':'ky_SUP0ij',
@@ -103,7 +103,6 @@ export function Scene({name,src,value,suffix,description,item,index}) {
       ...(name==='number' && {variant:narrow.matches?'GhepvQZKw':'VnfZC0WQB',
         vjSSJTYsM:value,d8oB_ikvS:suffix,KVhY8VA7Z:description}),
       ...(name==='integration' && {variant:phone.matches?'ImnJ313WN':'aX0nCRttc',PZznxXVuw:{src,alt:''}}),
-      ...(name==='video' && {variant:narrow.matches?'XSwLeUzG9':'N_Ga38ERt'}),
       ...(name==='features' && {vX7ZEk829:phone.matches?'column':'row'}),
       ...(name==='growth' && {NK7AheEea:.3,animated:false})
     });
@@ -121,6 +120,14 @@ export function Scene({name,src,value,suffix,description,item,index}) {
       instance=mount(el,name);
       if(tabs[name]) dispose=bindTabs(el,name,draw);
       if(name==='faq') dispose=bindQuestions(el);
+      if(name==='subscribe' && el.closest('button')){
+        // The native button owns focus. Keep Framer's pointer animation.
+        const focusObserver=new MutationObserver(()=>{
+          el.querySelectorAll('[tabindex]').forEach(node=>node.removeAttribute('tabindex'));
+        });
+        focusObserver.observe(el,{subtree:true,childList:true,attributeFilter:['tabindex']});
+        dispose=()=>focusObserver.disconnect();
+      }
       if(icon && !shown && !reduce.matches){
         draw();
         frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>{
@@ -139,10 +146,10 @@ export function Scene({name,src,value,suffix,description,item,index}) {
       if(keep && visible) observer.disconnect();
       if(visible!==active){active=visible;refresh()}
     },{threshold:icon?[0,.5]:0});
-    observer.observe(name==='cursor' ? el.closest('.video-teaser') : el);
+    observer.observe(el);
     reduce.addEventListener('change',refresh);
     if(card||['features','integration','subscribe'].includes(name))phone.addEventListener('change',refresh);
-    if(card||['video','number'].includes(name))narrow.addEventListener('change',refresh);
+    if(card||name==='number')narrow.addEventListener('change',refresh);
     if(!keep) document.addEventListener('visibilitychange',refresh);
     return ()=>{
       observer.disconnect();
@@ -155,26 +162,6 @@ export function Scene({name,src,value,suffix,description,item,index}) {
     };
   },[name,src,value,suffix,description,item,index]);
   return <div ref={host} className={'motion-scene scene-'+name}/>;
-}
-
-export function VideoTeaser(){
-  const host=useRef(null);
-  function move(e){
-    const r=host.current.getBoundingClientRect();
-    host.current.style.setProperty('--cursor-x',e.clientX-r.left+'px');
-    host.current.style.setProperty('--cursor-y',e.clientY-r.top+'px');
-  }
-  return <section ref={host} className="video-teaser" onPointerMove={move}
-    onKeyDown={e=>{
-      if(e.key==='Escape'){
-        const close=host.current.querySelector('.framer-i87l2b[tabindex]');
-        close?.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
-        close?.dispatchEvent(new KeyboardEvent('keyup',{key:'Enter',bubbles:true}));
-      }
-    }}>
-    <Scene name="video"/>
-    <div className="teaser-cursor" aria-hidden="true"><Scene name="cursor"/></div>
-  </section>;
 }
 
 // The published entry effects share a 50% visibility threshold. Run the
