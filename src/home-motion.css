@@ -109,21 +109,33 @@ main:has(>.hero)>:is(.hero,.case-section,.approach,.integrations,.articles-home,
 .hero-copy p{letter-spacing:.02em;max-width:500px;margin-top:20px}
 .hero-services{display:grid;gap:14px;line-height:1.2}
 .hero-intro{gap:40px}
-.hero-logos{width:25vw;border-radius:10px}
-.hero-logo-track{gap:10px;padding-right:10px;animation-duration:35.8s}
-/* Preserve the 169 × 51 slots and the loop pitch. Balance the visible marks. */
-.hero-logo-track img{filter:brightness(0) invert(1);padding-inline:calc((169px - var(--mark-width,100px))/2)}
-.hero-logo-track img[src$="brand-sber.svg"]{--mark-width:118px}
-.hero-logo-track img[src$="brand-x5.svg"]{--mark-width:65px}
-.hero-logo-track img[src$="brand-yandex.svg"]{--mark-width:96px;object-position:50% calc(50% - 1px)}
-.hero-logo-track img[src$="brand-rzd.svg"]{--mark-width:83px}
-.hero-logo-track img[src$="brand-gazprom.svg"]{--mark-width:90px;object-position:50% calc(50% - 3px)}
+.hero-logos{border-radius:10px}
+/* The trailing gap makes each copy exactly half the animated width. */
+.hero-logo-track{--space:46px;gap:var(--space);padding-right:var(--space);animation-duration:46s}
+.hero-logo-track img{position:relative;filter:brightness(0) invert(1)}
 @media(min-width:1200px){
   .hero{display:grid;align-items:end;grid-template-columns:minmax(0,1fr);padding:120px 40px 40px}
-  .hero-copy{position:relative;inset:auto;width:calc(50% - 24px)}
-  .hero-copy h1{font-size:min(100px,calc(8vw - 10px))}
-  .hero-services{font-size:34px;gap:20px}
-  .hero-intro{top:44px;gap:40px}
+  .hero-copy{
+    position:relative;inset:auto;display:grid;align-items:end;
+    grid-template-columns:minmax(0,1fr) 200px;gap:20px 36px;
+    width:calc(100% - 460px);max-width:736px
+  }
+  .hero-copy h1{grid-column:1/-1;font-size:min(100px,calc(8vw - 10px))}
+  .hero-copy p{margin:0}
+  .hero-intro{display:contents}
+  .hero-services{
+    position:absolute;right:40px;bottom:40px;width:calc(25% - 40px);min-width:max-content;
+    font-size:34px;gap:20px
+  }
+  .hero-logos{
+    position:absolute;top:24px;left:25%;width:50%;border-radius:0;
+    mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent)
+  }
+  .hero-logo-track{opacity:.32}
+}
+@media(1200px <= width <= 1280px){
+  .hero-copy{grid-template-columns:1fr;justify-items:start}
+  .hero-copy .action{margin-top:16px}
 }
 @media(max-width:1199px){
   .home-reviews.testimonials{min-height:1425.44px}

@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {articleDetails,articles,images,integrations,media,projectDetails,projects,services} from './data';
 import {policies} from './policies-ru';
 import {faq} from './faq-ru';
+import {heroLogos} from './hero-logos';
 import './style.css';
 import './pages.css';
 import './fidelity.css';
@@ -198,10 +199,16 @@ function PerformanceSection(){
     </div>
   </section>
 }
-const heroLogos=[['sber','Сбер'],['x5','X5 Group'],['yandex','Яндекс'],['rzd','РЖД'],['gazprom','Газпром']];
-function Home(){useHomeEntries();return <HomePage.Provider value={true}><section className="hero"><div className="hero-media" aria-hidden="true"><Video className="hero-video" src={media.hero} poster="/assets/hero-poster.webp"/></div><div className="hero-shade"/><div className="hero-grid"/><div className="hero-intro"><div className="hero-services"><span>Локальные ИИ-системы</span><span>ИИ-агенты</span><span>Автоматизация процессов</span><span>ИИ-безопасность</span></div><div className="hero-logos"><div className="hero-logo-track">{[0,1].map(loop=>heroLogos.map(([id,label])=>
-  <img key={loop+id} src={'/assets/brand-'+id+'.svg'} alt={loop?'':label} aria-hidden={loop===1}/>
-))}</div></div></div><div className="hero-copy"><h1>Будущее с искуственным интеллектом</h1><p>Запускайте ИИ-агентов и автоматизируйте сложные процессы. Масштабируйте ИИ вместе с Aigentika.</p><Button>Создать процесс</Button></div></section>
+function Home(){useHomeEntries();return <HomePage.Provider value={true}><section className="hero"><div className="hero-media" aria-hidden="true"><Video className="hero-video" src={media.hero} poster="/assets/hero-poster.webp"/></div><div className="hero-shade"/><div className="hero-grid"/><div className="hero-intro"><div className="hero-services"><span>Локальные ИИ-системы</span><span>ИИ-агенты</span><span>Автоматизация процессов</span><span>ИИ-безопасность</span></div>
+  <div className="hero-logos">
+    <div className="hero-logo-track">
+      {[0,1].map(loop=>heroLogos.map(({file,alt,width,height,offset=0})=>
+        <img key={loop+file} src={'/assets/companies/'+file} alt={loop?'':alt}
+          width={width} height={height} style={{top:offset}}/>
+      ))}
+    </div>
+  </div>
+</div><div className="hero-copy"><h1>Будущее с искуственным интеллектом</h1><p>Запускайте ИИ-агентов и автоматизируйте сложные процессы. Масштабируйте ИИ вместе с Aigentika.</p><Button>Создать процесс</Button></div></section>
 <div className="home-dark-stack">
 <section className="intro grid-section"><div className="intro-body"><ProviderIcons/><Reveal text="Интегрируйтесь с ведущими нейронными моделями. Подключайте свои данные к GPT, Claude, Perplexity, GigaChat и YandexGPT. Создавайте агентов, которые понимают контекст."/><p>Раскройте потенциал процессов на базе LLM. Наша инфраструктура обеспечивает низкую задержку и точный результат каждого запроса.</p></div></section>
 <section className="services grid-section"><div className="service-gallery">{services.map(([name,desc],i)=><article className="service-card" key={name}><ServiceVisual kind={i}/><div className="service-copy"><h3>{name}</h3><p>{desc}</p></div></article>)}</div></section>

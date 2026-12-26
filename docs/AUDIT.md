@@ -1,5 +1,42 @@
 # Armory reference audit — 21 November 2026
 
+## 26 декабря 2026 года — компоновка первого экрана и лента компаний
+
+Снимки Chrome DevTools при прокрутке (0, 0), DPR 1 и закрытом меню сохранены в `evidence/2026-12-26/hero/`. Для [Armory](https://armory.framer.ai/) имена имеют вид `ref-W.png`, для [локальной главной](http://127.0.0.1:4173/) — `before-W.png` и `final-W.png`. W означает ширину окна. Время видеокадров между снимками не синхронизировано.
+
+У Armory на 1440 × 900 и 1280 × 679 верх ленты расположен на y=307,2. На 1024 × 768 и 390 × 844 измерены y=804 и y=719,2. По просьбе владельца у Aigentika на десктопе лента занимает центральные 50% ширины на высоте шапки, услуги находятся внизу справа. Нижняя и боковые границы содержимого сохраняют отступ 40 px. На узком десктопе кнопка под описанием, выше 1280 px рядом с описанием. Размер кнопки 200 × 40 px.
+
+| Окно | Координаты кнопки x, y | Лента x, y, ширина | Кегль заголовка |
+| --- | --- | --- | --- |
+| 1440 × 900 | 576, 820 | 360, 24, 720 | 100px |
+| 1024 × 768 | 40, 420.4 | 40, 804, 472 | 80px |
+| 390 × 844 | 40, 410.6 | 40, 719.2, 310 | 46.995px |
+| 1280 × 679 | 40, 599 | 320, 24, 640 | 92.4px |
+| 2541 × 1301 | 576, 1221 | 635.3, 24, 1270.5 | 100px |
+| 1200 × 675 | 40, 595 | 300, 24, 600 | 86px |
+| 1281 × 679 | 576, 599 | 320.3, 24, 640.5 | 92.48px |
+| 1366 × 768 | 576, 688 | 341.5, 24, 683 | 99.28px |
+
+Для случайной выборки использованы компании из первой сотни [медиарейтинга СКАН-Интерфакс за 2025 год](https://scan-interfax.ru/ratings/mediareiting-top-400-rossiiskih-kompanii-2025/). Из перемешанного списка исключены прежние пять компаний и знаки, которые нельзя было получить или разборчиво показать в монохроме. Подборка не подтверждает клиентские или партнёрские отношения. Исходные файлы сохранены локально в `public/assets/companies/`.
+
+| Место | Компания | Файл Wikimedia |
+| --- | --- | --- |
+| 52 | Совкомбанк | [sovcombank.svg](https://upload.wikimedia.org/wikipedia/commons/0/07/New_Sovcombank_logo_%28updated_version%29.svg) |
+| 63 | Северсталь | [severstal.png](https://upload.wikimedia.org/wikipedia/commons/c/cc/Severstal_Logo_CYR_Blue_RGB.png) |
+| 72 | СИБУР | [sibur.svg](https://upload.wikimedia.org/wikipedia/commons/6/68/Sibur_Holding_Logo.svg) |
+| 26 | Wildberries | [wildberries.svg](https://upload.wikimedia.org/wikipedia/commons/4/41/Wildberries_2023_Pink.svg) |
+| 93 | Мечел | [mechel.svg](https://upload.wikimedia.org/wikipedia/commons/c/c7/Mechel.svg) |
+| 80 | АЛРОСА | [alrosa.svg](https://upload.wikimedia.org/wikipedia/commons/4/40/Alrosa_logo.svg) |
+| 59 | Магнит | [magnit.svg](https://upload.wikimedia.org/wikipedia/commons/8/88/Magnit_logo.svg) |
+| 5 | Росатом | [rosatom.svg](https://upload.wikimedia.org/wikipedia/ru/8/80/%D0%A0%D0%BE%D1%81%D0%B0%D1%82%D0%BE%D0%BC.svg) |
+| 87 | Уралсиб | [uralsib.png](https://upload.wikimedia.org/wikipedia/ru/4/47/%D0%91%D0%B0%D0%BD%D0%BA_%D0%A3%D1%80%D0%B0%D0%BB%D1%81%D0%B8%D0%B1_%D0%BB%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF.png) |
+| 88 | Okko | [okko.svg](https://upload.wikimedia.org/wikipedia/commons/1/1f/Okko_Logo.svg) |
+| 79 | Лаборатория Касперского | [kaspersky.svg](https://upload.wikimedia.org/wikipedia/commons/2/25/Kaspersky_logo.svg) |
+| 84 | НОВАТЭК | [novatek.svg](https://upload.wikimedia.org/wikipedia/ru/f/f9/Novatek-logo-rus.svg) |
+| 33 | Ozon | [ozon.svg](https://upload.wikimedia.org/wikipedia/ru/e/ec/OZON_2019.svg) |
+| 55 | РусГидро | [rushydro.png](https://upload.wikimedia.org/wikipedia/ru/a/ac/%D0%A0%D1%83%D1%81%D0%93%D0%B8%D0%B4%D1%80%D0%BE.png) |
+| 13 | Авито | [avito.svg](https://upload.wikimedia.org/wikipedia/commons/a/a1/Avito_logo.svg) |
+
 ## 16 декабря 2026 года — изображение в форме
 
 Chrome DevTools, [Armory](https://armory.framer.ai/contact) и [Aigentika](http://127.0.0.1:4173/contact), /contact, пустая форма, меню закрыто. При 1440 × 900 и прокрутке (0, 0) область графики 718 × 889,7 px, при 1024 × 768 и (0, 810) — 1022 × 598 px, при 390 × 844 и (0, 1050) — 388 × 698 px. Области совпадают с внутренними размерами карты референса. В Aigentika фотографию заменил PNG из вложения пользователя, 1087 × 1447, object-fit contain. Файлы `evidence/2026-12-16/site-update/contact-art-{ref,local}-{1440,1024,390}.png`.

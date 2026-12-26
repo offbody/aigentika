@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import cms from '../src/cms-content.json' with {type:'json'};
+import {heroLogos} from '../src/hero-logos.js';
 
 const references=new Set([
+  ...heroLogos.map(({file})=>'/assets/companies/'+file),
   '/assets/hero.mp4',
   '/assets/hero-poster.webp',
   '/assets/bZCNeV0Nf7dOA5jTpmJFcT7C9qg.webm',

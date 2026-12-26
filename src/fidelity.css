@@ -19,7 +19,7 @@
 .menu-social svg,.footer-social svg{display:block;width:18px;height:18px;fill:currentColor}
 .hero-logos{width:100%;height:51px;overflow:hidden}
 .hero-logo-track{display:flex;align-items:center;width:max-content;gap:0;animation:partner-scroll 22s linear infinite}
-.hero-logo-track img{width:169px;height:51px;object-fit:contain;flex:none}
+.hero-logo-track img{object-fit:contain;flex:none}
 @keyframes partner-scroll{to{transform:translateX(-50%)}}
 .hero-services{line-height:1.875;letter-spacing:-.03em}
 .hero-copy p{line-height:1.7}
@@ -324,7 +324,6 @@
   .topbar{padding:29px 30px}
   .hero{height:830px;min-height:830px}
   .hero-intro{top:540px}
-  .hero-logo-track img{width:169px}
   .case-section .section-heading{padding:170px 40px 43px}
   .case-section .section-heading h2{font-size:38px;line-height:1}
   .case-section .section-heading p{font-size:16px;line-height:1.7}
