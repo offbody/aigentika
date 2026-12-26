@@ -161,3 +161,13 @@ Therefore the homepage is buildable, responsive, localized and behaviorally exer
 1. Run Playwright in an environment where macOS permits browser child processes.
 2. Capture the clone at 1440×900, 1024×768 and 390×844 with the same video timestamp, scroll positions and interaction states. Compare hero, services, cases, product, all four feature states, FAQ, details and footer.
 3. Record source-to-clone differences as measured pixels and timings, correct them iteratively, then repeat the screenshots until no measured discrepancies remain or each exception is documented.
+
+## 23 декабря 2026 года — завершённая правка Hero
+
+- Добавлен локальный fallback-кадр `public/assets/hero-poster.webp`, извлечённый из Hero MP4 на 0,25 секунды. Он отображается в Safari до разрешённого воспроизведения и не требует сетевого запроса к внешнему ресурсу.
+- Компонент `Video` теперь явно задаёт `muted`, `defaultMuted`, `playsInline` и `autoplay` только когда секция видима. При `NotAllowedError` он ждёт реальное действие пользователя и повторяет `play()` на `click`, `touchend` или `keydown`. Для видео вне viewport и при `prefers-reduced-motion: reduce` воспроизведение остановлено.
+- Изменение проверено в изолированном WebKit. В автоматическом сценарии без действия пользователя первый запуск был отклонён политикой Safari, poster оставался видимым. После доверенного клика видео воспроизводилось. Сам WebKit-тест не менял настройки Safari и не отправлял данные.
+- Desktop Hero от 1200 px теперь использует grid с `align-items:end` и `padding-bottom:40px`. Заголовок, подзаголовок и CTA занимают нижнее пространство секции на высоких и низких desktop viewport. Планшетная и мобильная раскладки оставлены на прежних measured breakpoints.
+- `npm run verify` прошёл после правки. Сборка, 57 локальных asset references, 35 fidelity contracts и 18 routes завершились успешно. В проверенных Chrome DevTools сессиях ошибок и предупреждений консоли не было.
+
+Ограничение проверки состоит в том, что удалённое управление пользовательским Safari отключено настройкой Safari Developer. Поэтому поведение Safari проверено в отдельном изолированном WebKit с той же WebKit media policy, а не через пользовательское окно Safari.

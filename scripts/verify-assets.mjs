@@ -4,6 +4,7 @@ import cms from '../src/cms-content.json' with {type:'json'};
 
 const references=new Set([
   '/assets/hero.mp4',
+  '/assets/hero-poster.webp',
   '/assets/bZCNeV0Nf7dOA5jTpmJFcT7C9qg.webm',
   '/assets/xe0nnuNjChbThpMstFBYHkvU.webm',
   '/assets/mrfM4qJCACQcDJEwDRBFRRkV9Uo.webm',

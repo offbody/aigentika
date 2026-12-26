@@ -54,22 +54,52 @@ function Button({to='/contact',children}){
 }
 function Label({children}){return <div className="eyebrow"><span className="slashes"/> {children}</div>}
 function ApproachIcon({kind}){const src={star:'/assets/approach-prime.svg',clarity:'/assets/approach-clarity.svg',cycles:'/assets/approach-cycles.svg'}[kind];return <img className={'approach-icon '+kind} src={src} alt="" width={kind==='clarity'?74:kind==='cycles'?55:56} height={kind==='clarity'?57:kind==='cycles'?73:70} aria-hidden="true"/>}
-function Video({src,className='',poster='',autoPlay=true}){
+function Video({src,className='',poster,autoPlay=true}){
   const ref=useRef();
   useEffect(()=>{
     const v=ref.current, reduce=matchMedia('(prefers-reduced-motion: reduce)');
     let visible=false;
+    v.defaultMuted=true;
+    v.muted=true;
+    const gestures=['click','touchend','keydown'];
+    const canPlay=()=>visible && !document.hidden && autoPlay && !reduce.matches;
+    const stopRetry=()=>gestures.forEach(type=>document.removeEventListener(type,retry,true));
+    function retry(){
+      stopRetry();
+      if(canPlay() && v.paused) play();
+    }
+    function play(){
+      v.play().catch(error=>{
+        // A blocked autoplay needs a real gesture, not a timer or a metadata event.
+        if(error.name==='NotAllowedError' && canPlay() && v.paused){
+          gestures.forEach(type=>document.addEventListener(type,retry,{capture:true,passive:true}));
+        }
+      });
+    }
     const sync=()=>{
-      if(visible && !document.hidden && autoPlay && !reduce.matches)v.play().catch(()=>{});
-      else v.pause();
+      v.autoplay=canPlay();
+      if(v.autoplay){
+        if(v.paused) play();
+      }else{
+        stopRetry();
+        v.pause();
+      }
     };
-    const obs=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
+    const obs=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;sync()});
+    v.addEventListener('playing',stopRetry);
     obs.observe(v);
     document.addEventListener('visibilitychange',sync);
     reduce.addEventListener('change',sync);
-    return ()=>{obs.disconnect();v.pause();document.removeEventListener('visibilitychange',sync);reduce.removeEventListener('change',sync)};
-  },[autoPlay]);
-  return <video ref={ref} className={className} muted playsInline loop preload="metadata" poster={poster}><source src={src}/></video>
+    return ()=>{
+      obs.disconnect();
+      visible=false;
+      sync();
+      v.removeEventListener('playing',stopRetry);
+      document.removeEventListener('visibilitychange',sync);
+      reduce.removeEventListener('change',sync);
+    };
+  },[autoPlay,src]);
+  return <video ref={ref} className={className} muted playsInline loop preload={poster?'none':'metadata'} poster={poster} src={src}/>;
 }
 function Header({light=false,home=false}){const today=new Date();const [open,setOpen]=useState(false),[sectionLight,setSectionLight]=useState(light);useEffect(()=>{let raf=0;const read=()=>{raf=0;const under=document.elementFromPoint(Math.min(220,innerWidth*.55),45);const pale=under?.closest('.case-section,.approach,.testimonials,.articles-home,.faq-section,.page-hero.pale,.pricing-main');setSectionLight(light||!!pale)};const onScroll=()=>{if(!raf)raf=requestAnimationFrame(read)};read();addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);return()=>{cancelAnimationFrame(raf);removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll)}},[light]);useEffect(()=>{const key=e=>{if(e.key==='Escape')setOpen(false)};addEventListener('keydown',key);document.body.classList.toggle('menu-open',open);return()=>{removeEventListener('keydown',key);document.body.classList.remove('menu-open')}},[open]);return <><header className={'topbar '+(home?'home-nav ':'')+(sectionLight?'topbar-dark':'')}><Link to="/" className="brand" onClick={()=>setOpen(false)} aria-label="На главную"><img className="brand-logo" src="/assets/logo_bold.svg" alt="Aigentika"/></Link><button type="button" className={'menu-toggle '+(open?'active':'')} onClick={()=>setOpen(x=>!x)} aria-label={open?'Закрыть меню':'Открыть меню'} aria-expanded={open}><i/><i/></button></header><div className={'menu-overlay '+(open?'visible':'')} aria-hidden={!open} inert={!open}><div className="menu-inner"><div className="menu-intro"><span>Aigentika 2026</span><h3>Подключайте свои данные к GPT, Claude, Perplexity, GigaChat и YandexGPT.</h3></div><div className="menu-side"><div className="menu-links"><Label>Быстрые ссылки</Label>{NAV.map(([n,p])=><Link key={p} to={p} onClick={()=>setOpen(false)}>{n} ↗</Link>)}</div><div className="menu-extras"><Label>Другие ссылки</Label><Link to="/policies/terms-conditions" onClick={()=>setOpen(false)}>Условия использования ↗</Link><Link to="/policies/privacy-policy" onClick={()=>setOpen(false)}>{home?'Конфиденциальность':'Политика конфиденциальности'} ↗</Link><a href="https://contra.com/sirdelani/work?r=sirdelani">Нанять через Contra ↗</a><a href="https://cal.com/delani-framer/15min-copy">Назначить звонок ↗</a><img src={images.building} alt="Современное золотистое здание"/><time dateTime={today.toLocaleDateString('sv-SE')}>{today.toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'})}</time><div className="menu-social"><a href="https://x.com/sirdelani" aria-label="Aigentika в X"><ReferenceIcon name="xLogo"/></a><a href="https://www.linkedin.com/in/delanipro/" aria-label="Aigentika в LinkedIn"><ReferenceIcon name="linkedIn"/></a><a href="https://youtube.com" aria-label="Aigentika на YouTube"><ReferenceIcon name="youtube"/></a><a href="https://instagram.com/sirdelani" aria-label="Aigentika в Instagram"><ReferenceIcon name="instagram"/></a></div></div></div></div></div></>}
 function SectionHead({label,title,body,id,wide=false}){return <div id={id} className={'section-heading '+(wide?'wide':'')}><Label>{label}</Label><h2>{title}</h2>{body&&<p>{body}</p>}</div>}
@@ -169,7 +199,7 @@ function PerformanceSection(){
   </section>
 }
 const heroLogos=[['sber','Сбер'],['x5','X5 Group'],['yandex','Яндекс'],['rzd','РЖД'],['gazprom','Газпром']];
-function Home(){useHomeEntries();return <HomePage.Provider value={true}><section className="hero"><Video className="hero-video" src={media.hero}/><div className="hero-shade"/><div className="hero-grid"/><div className="hero-intro"><div className="hero-services"><span>Локальные ИИ-системы</span><span>ИИ-агенты</span><span>Автоматизация процессов</span><span>ИИ-безопасность</span></div><div className="hero-logos"><div className="hero-logo-track">{[0,1].map(loop=>heroLogos.map(([id,label])=>
+function Home(){useHomeEntries();return <HomePage.Provider value={true}><section className="hero"><div className="hero-media" aria-hidden="true"><Video className="hero-video" src={media.hero} poster="/assets/hero-poster.webp"/></div><div className="hero-shade"/><div className="hero-grid"/><div className="hero-intro"><div className="hero-services"><span>Локальные ИИ-системы</span><span>ИИ-агенты</span><span>Автоматизация процессов</span><span>ИИ-безопасность</span></div><div className="hero-logos"><div className="hero-logo-track">{[0,1].map(loop=>heroLogos.map(([id,label])=>
   <img key={loop+id} src={'/assets/brand-'+id+'.svg'} alt={loop?'':label} aria-hidden={loop===1}/>
 ))}</div></div></div><div className="hero-copy"><h1>Будущее с искуственным интеллектом</h1><p>Запускайте ИИ-агентов и автоматизируйте сложные процессы. Масштабируйте ИИ вместе с Aigentika.</p><Button>Создать процесс</Button></div></section>
 <div className="home-dark-stack">

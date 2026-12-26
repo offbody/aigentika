@@ -348,3 +348,11 @@ The main landing page contains an introductory letter reveal, four service descr
 ## Stack inference and evidence limits
 
 Published DOM exposes Framer-generated React markup and CSS variants. Live DOM shows four native video elements on home. Initial source analysis found Motion, IntersectionObserver counters, a Canvas 2D particle component and an `ImagePixels` shader module. Network and full DevTools request timing could not be captured directly in this environment; no timing or network completeness claim is made. Crawlbase MCP was not available among enabled tools. Browser Playwright-based DOM evaluation and media download were available.
+
+## 23 декабря 2026 года — нижняя привязка Hero и Safari fallback
+
+Chrome DevTools, маршрут `/`, меню закрыто. Замеры локальной Aigentika после правки выполнены при scroll `(0,0)` на 1440 × 900, 1024 × 768, 390 × 844, 2541 × 1301, 1366 × 768 и 1200 × 675. На ширинах от 1200 px Hero получил нижнее выравнивание через grid. У блока `.hero-copy` нижний край CTA располагается на 40 px выше нижнего края Hero. Зафиксированные координаты CTA — `x=40, y=820, w=200, h=40` при 1440 × 900, `x=40, y=688, w=200, h=40` при 1366 × 768 и `x=40, y=595, w=200, h=40` при 1200 × 675. При 2541 × 1301 CTA имеет `y=1220,6`, что сохраняет нижний отступ 40 px. На 1024 × 768 и 390 × 844 действуют прежние responsive-позиции `y=420,4` и `y=410,6`.
+
+Скриншоты локального Hero находятся в `evidence/2026-12-23/hero/` под именами `local-1440.png`, `local-1366.png`, `local-1200.png`, `local-1024.png`, `local-390.png` и `local-2541.png`. До изменения исходный desktop `.hero-copy` имел фиксированный `top=318,2px`, после изменения блок следует нижнему краю секции.
+
+Для Safari/WebKit проверен тот же локальный MP4 и опубликованный `https://aigentika.ru/assets/hero.mp4`. Контрольные суммы совпали, формат ответа `video/mp4`, диапазонные запросы `206`, кодек H.264, разрешение 1920 × 1080. При политике Safari, требующей пользовательского действия, первый вызов `play()` возвращает `NotAllowedError`, поэтому подключён локальный кадр `hero-poster.webp`, а после `click`, `touchend` или `keydown` запуск повторяется. В изолированном WebKit-тесте до клика отображался poster, после доверенного клика `currentTime` стал больше нуля и `paused=false`. За пределами viewport видео получает `autoplay=false` и останавливается.

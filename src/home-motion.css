@@ -119,8 +119,9 @@ main:has(>.hero)>:is(.hero,.case-section,.approach,.integrations,.articles-home,
 .hero-logo-track img[src$="brand-rzd.svg"]{--mark-width:83px}
 .hero-logo-track img[src$="brand-gazprom.svg"]{--mark-width:90px;object-position:50% calc(50% - 3px)}
 @media(min-width:1200px){
-  .hero{min-height:max(100vh,828.6px)}
-  .hero-copy{top:318.2px;bottom:auto}
+  .hero{display:grid;align-items:end;grid-template-columns:minmax(0,1fr);padding:120px 40px 40px}
+  .hero-copy{position:relative;inset:auto;width:calc(50% - 24px)}
+  .hero-copy h1{font-size:min(100px,calc(8vw - 10px))}
   .hero-services{font-size:34px;gap:20px}
   .hero-intro{top:44px;gap:40px}
 }
